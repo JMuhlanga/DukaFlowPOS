@@ -23,13 +23,13 @@ exports.getProductById = async (id) => {
 };
 
 // Add a product with inventory fields
-exports.addProduct = async ({ name, sku, price, stock_quantity, min_stock_level, category }) => {
+exports.addProduct = async ({ name, sku, price, stock_quantity, min_stock_level, category, image_url }) => {
     try {
     const query = `
-        INSERT INTO products (name, sku, price, stock_quantity, min_stock_level, category) 
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO products (name, sku, price, stock_quantity, min_stock_level, category, image_url)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
     `;
-    const [result] = await db.execute(query, [name, sku, price, stock_quantity, min_stock_level, category]);
+    const [result] = await db.execute(query, [name, sku, price, stock_quantity, min_stock_level, category, image_url || null]);
         return result;
     } catch (error) {
         throw new Error('Failed to add product');
@@ -37,14 +37,14 @@ exports.addProduct = async ({ name, sku, price, stock_quantity, min_stock_level,
 };
 
 // Update a product including inventory levels
-exports.updateProduct = async ({ id, name, sku, price, stock_quantity, min_stock_level, category }) => {
+exports.updateProduct = async ({ id, name, sku, price, stock_quantity, min_stock_level, category, image_url }) => {
     try {
     const query = `
-        UPDATE products 
-        SET name = ?, sku = ?, price = ?, stock_quantity = ?, min_stock_level = ?, category = ? 
+        UPDATE products
+        SET name = ?, sku = ?, price = ?, stock_quantity = ?, min_stock_level = ?, category = ?, image_url = ?
         WHERE id = ?
     `;
-        const [result] = await db.execute(query, [name, sku, price, stock_quantity, min_stock_level, category, id]);
+        const [result] = await db.execute(query, [name, sku, price, stock_quantity, min_stock_level, category, image_url ?? null, id]);
         return result;
     } catch (error) {
         throw new Error('Failed to update product');

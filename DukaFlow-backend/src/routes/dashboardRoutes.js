@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const dashboardController = require('../controllers/dashboardController');
+const c = require('../controllers/dashboardController');
 
-// GET dashboard stats
-router.get('/stats', dashboardController.getStats);
+router.get('/stats',      c.getStats);
+router.get('/today-sales', c.getTodaySales);
+router.get('/today-items', c.getTodayItems);
+router.get('/low-stock',   c.getLowStockProducts);
 
 module.exports = router;
-

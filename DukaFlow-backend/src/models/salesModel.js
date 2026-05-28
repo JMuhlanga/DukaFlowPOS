@@ -15,9 +15,16 @@ exports.createSale = async ({ user_id, total_amount, payment_method, items }) =>
     await connection.beginTransaction();
 
     try {
+        // Validate user_id — if it doesn't exist in users, use NULL (column is nullable)
+        let safeUserId = null;
+        if (user_id != null) {
+            const [users] = await connection.execute('SELECT id FROM users WHERE id = ?', [user_id]);
+            safeUserId = users.length > 0 ? user_id : null;
+        }
+
         // 1. Insert into 'sales' table
         const saleQuery = 'INSERT INTO sales (user_id, total_amount, payment_method) VALUES (?, ?, ?)';
-        const [saleResult] = await connection.execute(saleQuery, [user_id, total_amount, payment_method]);
+        const [saleResult] = await connection.execute(saleQuery, [safeUserId, total_amount, payment_method]);
         const saleId = saleResult.insertId;
 
         // 2. Insert into 'sale_items' table

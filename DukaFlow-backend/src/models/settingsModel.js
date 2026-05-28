@@ -37,18 +37,20 @@ exports.upsertSettings = async (payload) => {
         low_stock_alerts,
         dark_mode,
         tax_rate,
-        currency
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON DUPLICATE KEY UPDATE
-        store_name = VALUES(store_name),
-        store_address = VALUES(store_address),
-        phone_number = VALUES(phone_number),
-        print_receipt_automatically = VALUES(print_receipt_automatically),
-        sound_notifications = VALUES(sound_notifications),
-        low_stock_alerts = VALUES(low_stock_alerts),
-        dark_mode = VALUES(dark_mode),
-        tax_rate = VALUES(tax_rate),
-        currency = VALUES(currency)
+        currency,
+        updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+      ON CONFLICT(id) DO UPDATE SET
+        store_name                  = excluded.store_name,
+        store_address               = excluded.store_address,
+        phone_number                = excluded.phone_number,
+        print_receipt_automatically = excluded.print_receipt_automatically,
+        sound_notifications         = excluded.sound_notifications,
+        low_stock_alerts            = excluded.low_stock_alerts,
+        dark_mode                   = excluded.dark_mode,
+        tax_rate                    = excluded.tax_rate,
+        currency                    = excluded.currency,
+        updated_at                  = datetime('now')
     `;
 
     await db.execute(query, [

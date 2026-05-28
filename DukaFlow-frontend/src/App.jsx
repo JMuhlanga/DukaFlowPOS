@@ -10,6 +10,9 @@ import StockManagement from './pages/StockManagement';
 import UserManagement from './pages/UserManagement';
 import Settings from './pages/Settings';
 import Login from './pages/Login';
+import ReportTodaySales from './pages/ReportTodaySales';
+import ReportItemsSold from './pages/ReportItemsSold';
+import ReportLowStock from './pages/ReportLowStock';
 
 function App() {
   const currentUser = useMemo(() => {
@@ -39,6 +42,9 @@ function App() {
           <Route path="/" element={isLoggedIn ? <Dashboard /> : <Navigate to="/login" replace />} />
           <Route path="/sales" element={isLoggedIn ? <Sales /> : <Navigate to="/login" replace />} />
           <Route path="/stock" element={isLoggedIn ? <StockManagement /> : <Navigate to="/login" replace />} />
+          <Route path="/reports/today-sales" element={isLoggedIn ? <ReportTodaySales /> : <Navigate to="/login" replace />} />
+          <Route path="/reports/items-sold"  element={isLoggedIn ? <ReportItemsSold />  : <Navigate to="/login" replace />} />
+          <Route path="/reports/low-stock"   element={isLoggedIn ? <ReportLowStock />   : <Navigate to="/login" replace />} />
 
           {/* Admin Only Routes */}
           {isAdmin ? (
